@@ -24,4 +24,6 @@ node_modules/
 
 # Optional: macOS
 *.swp
+
+
 movie_recommender/data/*.csv
