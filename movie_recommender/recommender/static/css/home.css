@@ -1,0 +1,184 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🌟 Navbar */
+.navbar {
+    background-color: #ff80ab;
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+}
+
+.navbar h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.navbar-right {
+    display: flex;
+    gap: 15px;
+}
+
+.navbar-right a {
+    background: white;
+    color: #ff4081;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar-right a:hover {
+    background-color: #ff4081;
+    color: white;
+}
+
+/* 🌸 Page Content */
+.content {
+    text-align: center;
+    margin-top: 80px;
+}
+
+h2 {
+    color: #333;
+    font-size: 24px;
+}
+
+form {
+    margin-top: 30px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+input[type="submit"] {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #ff1e63;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+li {
+    background-color: white;
+    border-radius: 10px;
+    margin: 8px auto;
+    padding: 12px 20px;
+    width: 320px;
+    box-shadow: 0 3px 8px rgba(255, 182, 193, 0.2);
+    color: #444;
+}
+
+.rating i {
+    margin-right: 2px;
+    font-size: 16px;
+}
+
+.movies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.movie-card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    width: 200px; /* fixed smaller width for 3 in a row */
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.movie-card img {
+    width: 150px;  /* smaller image */
+    height: 225px; /* fixed height */
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.fav-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    background-color: #ff4081;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.fav-btn:hover {
+    background-color: #ff1e63;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .movie-card {
+        width: 45%; /* 2 per row */
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-card {
+        width: 90%; /* 1 per row */
+    }
+}
+
+
+.swal2-toast-custom {
+  border: 1px solid #f8a1d1 !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.watch-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background-color: #e50914;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.watch-btn:hover {
+    background-color: #b00710;
+}

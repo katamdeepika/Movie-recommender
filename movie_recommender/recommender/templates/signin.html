@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In - Movie Recommender 🎬</title>
+    <link rel="stylesheet" href="{% static 'css/signin.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="signin-container">
+        <div class="signin-box">
+            <h2>Sign In</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+            <p>New here? <a href="{% url 'signup' %}">Create Account</a></p>
+        </div>
+    </div>
+
+{% comment %} <script>
+  {% if messages %}
+    {% for message in messages %}
+      let iconHTML = '';
+      {% if 'success' in message.tags %}
+        iconHTML = '<i class="fa fa-check-circle" style="color:#4CAF50; font-size:20px; margin-right:8px;"></i>';
+      {% elif 'error' in message.tags %}
+        iconHTML = '<i class="fa fa-times-circle" style="color:#f44336; font-size:20px; margin-right:8px;"></i>';
+      {% else %}
+        iconHTML = '<i class="fa fa-info-circle" style="color:#2196F3; font-size:20px; margin-right:8px;"></i>';
+      {% endif %}
+
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        html: `<div style="display:flex; align-items:center;">${iconHTML}<span style="font-size:16px; color:#000;">{{ message }}</span></div>`,
+        background: '#fff',
+        showCloseButton: true,
+        timer: undefined, // No auto close
+        customClass: {
+          popup: 'swal2-toast-custom'
+        }
+      });
+    {% endfor %}
+  {% endif %}
+</script> {% endcomment %}
+
+<script>
+  {% if messages %}
+    {% for message in messages %}
+      let iconHTML = '';
+      {% if 'success' in message.tags %}
+        iconHTML = '<i class="fa fa-check-circle" style="color:#4CAF50; font-size:20px; margin-right:8px;"></i>';
+      {% elif 'error' in message.tags %}
+        iconHTML = '<i class="fa fa-times-circle" style="color:#f44336; font-size:20px; margin-right:8px;"></i>';
+      {% else %}
+        iconHTML = '<i class="fa fa-info-circle" style="color:#2196F3; font-size:20px; margin-right:8px;"></i>';
+      {% endif %}
+
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        html: `<div style="display:flex; align-items:center;">${iconHTML}<span style="font-size:16px; color:#000;">{{ message }}</span></div>`,
+        background: '#fff',
+        showConfirmButton: false,   // ❌ No OK button
+        showCloseButton: false,      // ❎ Only close icon
+        timer: 3000,              // ❌ No timer (stays until manually closed)
+        timerProgressBar: false,          // ⏱ No auto close
+        customClass: {
+          popup: 'swal2-toast-custom'
+        }
+      });
+    {% endfor %}
+  {% endif %}
+</script>
+
+</body>
+</html>

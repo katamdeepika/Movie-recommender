@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender System 🎬</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo"><strong>Movie Recommender</strong></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Welcome to Movie Recommender System 🎬</h1>
+        <p>Discover movies you’ll love based on your taste and ratings!</p>
+        <div class="btn-group">
+            <a href="{% url 'signup' %}" class="btn">Sign Up</a>
+            <a href="{% url 'signin' %}" class="btn">Sign In</a>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-cards">
+            <div class="card"><i class="fa-solid fa-star"></i><p>Personalized Recommendations</p></div>
+            <div class="card"><i class="fa-solid fa-bolt"></i><p>Fast and Easy to Use</p></div>
+            <div class="card"><i class="fa-solid fa-film"></i><p>Explore New Genres</p></div>
+            <div class="card"><i class="fa-solid fa-image"></i><p>See Posters & Ratings</p></div>
+            <div class="card"><i class="fa-solid fa-users"></i><p>Community Ratings</p></div>
+            <div class="card"><i class="fa-solid fa-heart"></i><p>Save Your Favorites</p></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Movie Recommender</h2>
+        <p>
+            Our Movie Recommender System helps you find movies you'll actually enjoy. 
+            Just search for a movie you like, and we’ll suggest similar movies based on ratings and user preferences. 
+            Stay up to date with trending movies and explore new genres effortlessly.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>Contact: support@movierecommender.com | &copy; 2025 Movie Recommender System</p>
+    </footer>
+</body>
+</html>

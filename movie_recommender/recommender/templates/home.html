@@ -1,0 +1,108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender 🎬</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 🌟 Navbar -->
+    <div class="navbar">
+        <h1><i class="fa-solid fa-clapperboard"></i> Movie Recommender</h1>
+        <div class="navbar-right">
+            <a href="{% url 'favourites' %}"><i class="fa fa-heart"></i> Favourites</a>
+            <a href="{% url 'landing' %}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- 🌸 Main Content -->
+    <div class="content">
+        <h2>Find Your Next Favorite Movie 🎥</h2>
+        <form method="get" action="{% url 'recommend_movies' %}">
+            <input type="text" name="movie" placeholder="Enter a movie name" required>
+            <input type="submit" value="Recommend">
+        </form>
+
+        <div class="movies-grid">
+        {% for movie in recommendations %}
+        <div class="movie-card">
+            <img src="{{ movie.poster_path }}" alt="{{ movie.title }}">
+            <h3>{{ movie.title }}</h3>
+            {% comment %} <p>{{ movie.overview|truncatechars:100 }}</p> {% endcomment %}
+            <p>Rating: {{ movie.rating }}</p>
+            <p>Release: {{ movie.release_date }}</p>
+            <button class="fav-btn" data-tmdb-id="{{ movie.tmdb_id }}">
+                <i class="fa fa-heart"></i> Add to Favourites
+            </button>
+
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    $('.fav-btn').click(function(e){
+        e.preventDefault();  // prevent page reload
+
+        let btn = $(this);
+        let tmdb_id = btn.data('tmdb-id');
+        let ajax_url = `/add_favourite_ajax/${tmdb_id}/`;  // build URL dynamically
+
+        $.ajax({
+            url: ajax_url,
+            method: "GET",
+            success: function(data){
+                btn.html('<i class="fa fa-heart"></i> Added!');
+                btn.prop('disabled', true);
+
+                // ✅ FA icon toast for success
+                let iconHTML = '<i class="fa fa-check-circle" style="color:#4CAF50; font-size:20px; margin-right:8px;"></i>';
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    html: `<div style="display:flex; align-items:center;">${iconHTML}<span style="font-size:16px; color:#000;">${data.message}</span></div>`,
+                    background: '#fff',
+                    showConfirmButton: false,
+                    showCloseButton: false,
+                    timer: 3000,
+                    timerProgressBar: false,
+                    customClass: { popup: 'swal2-toast-custom' }
+                });
+            },
+            error: function(xhr){
+                let msg = "Something went wrong. Please try again.";
+                let iconHTML = '<i class="fa fa-times-circle" style="color:#f44336; font-size:20px; margin-right:8px;"></i>';
+
+                if(xhr.status == 403){
+                    msg = "Please log in first!";
+                    iconHTML = '<i class="fa fa-info-circle" style="color:#2196F3; font-size:20px; margin-right:8px;"></i>';
+                }
+
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    html: `<div style="display:flex; align-items:center;">${iconHTML}<span style="font-size:16px; color:#000;">${msg}</span></div>`,
+                    background: '#fff',
+                    showConfirmButton: false,
+                    showCloseButton: false,
+                    timer: 3000,
+                    timerProgressBar: false,
+                    customClass: { popup: 'swal2-toast-custom' }
+                });
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
